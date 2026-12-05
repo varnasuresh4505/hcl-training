@@ -1,0 +1,42 @@
+## Day 18 – MySQL Execution and Output
+
+### 1. Execute the SQL Script
+
+The SQL file `normalisation.sql` was executed successfully using the MySQL `SOURCE` command.
+
+### 2. Execution Results
+
+The database was created and selected successfully.
+
+All four tables were created without errors:
+
+- Students
+- Faculty
+- Courses
+- Registrations
+
+Sample records were inserted successfully:
+
+| Table | Records inserted | Status |
+|---|---:|---|
+| Faculty | 3 | Successful |
+| Students | 3 | Successful |
+| Courses | 3 | Successful |
+| Registrations | 4 | Successful |
+
+### 3. Retrieved Registration Details
+
+The SELECT query with INNER JOIN operations executed successfully and displayed the combined information from all four tables.
+
++------------+--------------+-------------+--------------+---------+----------+
+| student_id | student_name | course_name | faculty_name | fee     | semester |
++------------+--------------+-------------+--------------+---------+----------+
+| S101       | Arun         | Java        | Kumar        | 5000.00 |        1 |
+| S101       | Arun         | Python      | Ravi         | 4500.00 |        1 |
+| S102       | Priya        | Java        | Kumar        | 5000.00 |        1 |
+| S103       | Rahul        | SQL         | Meena        | 4000.00 |        2 |
++------------+--------------+-------------+--------------+---------+----------+
+
+### 4. Conclusion
+
+The SQL implementation was completed successfully. All four tables were created, sample data was inserted, and the JOIN query retrieved the expected registration details. The database follows the planned 3NF structure, with primary keys and foreign keys maintaining the relationships between tables.
