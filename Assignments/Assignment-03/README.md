@@ -6,4 +6,4 @@ A simple Java application to display student details.
 - Display student ID
 - Display student name
 
-Contact: Not added
+Contact: Email support
