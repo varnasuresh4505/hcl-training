@@ -1,0 +1,22 @@
+[INFO] Scanning for projects...
+[INFO]
+[INFO] --------< com.assignment:student-marks-calculator >--------
+[INFO] Building student-marks-calculator 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:...:resources ...
+[INFO] --- compiler:...:compile ...
+[INFO] --- resources:...:testResources ...
+[INFO] --- compiler:...:testCompile ...
+[INFO] --- surefire:...:test ...
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.assignment.MarksCalculatorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
