@@ -1,0 +1,142 @@
+1. INITIAL ACCOUNT RECORDS
+------------------------------------------------------------
+
+Query:
+SELECT * FROM accounts;
+
+OUTPUT:
+
++------------+---------------+----------+
+| account_id | account_holder| balance  |
++------------+---------------+----------+
+| 1          | Varna         | 10000.00 |
+| 2          | Priya         | 5000.00  |
+| 3          | Karthik       | 7000.00  |
++------------+---------------+----------+
+
+Total Rows: 3
+
+2. COMMIT - SUCCESSFUL BANK TRANSFER
+------------------------------------------------------------
+
+Transaction:
+START TRANSACTION;
+
+UPDATE accounts
+SET balance = balance - 2000
+WHERE account_id = 1;
+
+UPDATE accounts
+SET balance = balance + 2000
+WHERE account_id = 2;
+
+COMMIT;
+
+Query:
+SELECT * FROM accounts;
+
+OUTPUT:
+
++------------+---------------+---------+
+| account_id | account_holder| balance |
++------------+---------------+---------+
+| 1          | Varna         | 8000.00 |
+| 2          | Priya         | 7000.00 |
+| 3          | Karthik       | 7000.00 |
++------------+---------------+---------+
+
+Total Rows: 3
+
+Result: Transaction committed successfully.
+
+3. ROLLBACK - FAILED BANK TRANSFER
+------------------------------------------------------------
+
+Transaction:
+START TRANSACTION;
+
+UPDATE accounts
+SET balance = balance - 1000
+WHERE account_id = 2;
+
+UPDATE accounts
+SET balance = balance + 1000
+WHERE account_id = 3;
+
+ROLLBACK;
+
+Query:
+SELECT * FROM accounts;
+
+OUTPUT:
+
++------------+---------------+---------+
+| account_id | account_holder| balance |
++------------+---------------+---------+
+| 1          | Varna         | 8000.00 |
+| 2          | Priya         | 7000.00 |
+| 3          | Karthik       | 7000.00 |
++------------+---------------+---------+
+
+Total Rows: 3
+
+Result: Transaction rolled back successfully.
+No changes were saved.
+
+4. SAVEPOINT - PARTIAL ROLLBACK
+------------------------------------------------------------
+
+Transaction:
+START TRANSACTION;
+
+UPDATE accounts
+SET balance = balance - 500
+WHERE account_id = 1;
+
+SAVEPOINT transfer_point;
+
+UPDATE accounts
+SET balance = balance + 500
+WHERE account_id = 2;
+
+ROLLBACK TO transfer_point;
+
+COMMIT;
+
+Query:
+SELECT * FROM accounts;
+
+OUTPUT:
+
++------------+---------------+---------+
+| account_id | account_holder| balance |
++------------+---------------+---------+
+| 1          | Varna         | 7500.00 |
+| 2          | Priya         | 7000.00 |
+| 3          | Karthik       | 7000.00 |
++------------+---------------+---------+
+
+Total Rows: 3
+
+Result:
+Varna's deduction was committed.
+Priya's update was rolled back.
+
+5. FINAL ACCOUNT BALANCE
+------------------------------------------------------------
+
+Query:
+SELECT account_holder, balance
+FROM accounts;
+
+OUTPUT:
+
++---------------+---------+
+| account_holder| balance |
++---------------+---------+
+| Varna         | 7500.00 |
+| Priya         | 7000.00 |
+| Karthik       | 7000.00 |
++---------------+---------+
+
+Total Rows: 3
