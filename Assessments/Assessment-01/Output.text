@@ -1,0 +1,81 @@
+ALL STUDENTS
+
+ID: 101, Name: Arun, Department: CSE, Semester: 6, Marks: 80, 85, 90, Total: 255, Percentage: 85.00%
+ID: 102, Name: Priya, Department: IT, Semester: 6, Marks: 90, 85, 80, Total: 255, Percentage: 85.00%
+ID: 103, Name: Kumar, Department: AIML, Semester: 6, Marks: 60, 65, 70, Total: 195, Percentage: 65.00%
+ID: 104, Name: Divya, Department: CSE, Semester: 6, Marks: 95, 90, 98, Total: 283, Percentage: 94.33%
+ID: 105, Name: Rahul, Department: IT, Semester: 6, Marks: 70, 75, 72, Total: 217, Percentage: 72.33%
+ID: 106, Name: Sneha, Department: AIML, Semester: 6, Marks: 88, 90, 92, Total: 270, Percentage: 90.00%
+ID: 107, Name: Vijay, Department: CSE, Semester: 6, Marks: 65, 60, 70, Total: 195, Percentage: 65.00%
+ID: 108, Name: Anu, Department: IT, Semester: 6, Marks: 85, 82, 80, Total: 247, Percentage: 82.33%
+ID: 109, Name: Ravi, Department: AIML, Semester: 6, Marks: 75, 78, 80, Total: 233, Percentage: 77.67%
+ID: 110, Name: Meena, Department: CSE, Semester: 6, Marks: 90, 95, 93, Total: 278, Percentage: 92.67%
+
+STUDENTS ABOVE 75%
+
+Arun - 85.00%
+Priya - 85.00%
+Divya - 94.33%
+Sneha - 90.00%
+Anu - 82.33%
+Ravi - 77.67%
+Meena - 92.67%
+
+AVERAGE MARKS
+
+Average Total Marks: 242.80
+
+TOPPER
+
+Divya - 283.0
+
+DEPARTMENT GROUPING
+
+CSE : 4 students
+AIML : 3 students
+IT : 3 students
+
+SORTED STUDENTS
+
+Divya - 283.0
+Meena - 278.0
+Sneha - 270.0
+Arun - 255.0
+Priya - 255.0
+Anu - 247.0
+Ravi - 233.0
+Rahul - 217.0
+Kumar - 195.0
+Vijay - 195.0
+
+SEARCH STUDENT
+
+Meena
+
+DEPARTMENT PERFORMANCE REPORT
+
+Department: CSE
+Number of Students: 4
+Average Percentage: 84.25%
+Department: AIML
+Number of Students: 3
+Average Percentage: 77.56%
+Department: IT
+Number of Students: 3
+Average Percentage: 79.89%
+
+TOP THREE STUDENTS
+
+Divya - 283.0
+Meena - 278.0
+Sneha - 270.0
+
+PERFORMANCE REPORT
+
+Arun - 85.00%
+Priya - 85.00%
+Divya - 94.33%
+Sneha - 90.00%
+Anu - 82.33%
+Ravi - 77.67%
+Meena - 92.67%
