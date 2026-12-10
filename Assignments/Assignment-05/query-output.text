@@ -1,0 +1,207 @@
+1. WHERE - STUDENTS FROM CHENNAI
+------------------------------------------------------------
+
+Query:
+SELECT * FROM Student
+WHERE city = 'Chennai';
+
+OUTPUT:
+
++------------+--------------+-----------------+---------+
+| student_id | student_name | email           | city    |
++------------+--------------+-----------------+---------+
+| 1          | Varna        | varna@gmail.com | Chennai |
+| 5          | John         | john@gmail.com  | Chennai |
++------------+--------------+-----------------+---------+
+
+Total Rows: 2
+
+
+2. IN - STUDENTS FROM CHENNAI AND ERODE
+------------------------------------------------------------
+
+Query:
+SELECT * FROM Student
+WHERE city IN ('Chennai', 'Erode');
+
+OUTPUT:
+
++------------+--------------+-----------------+---------+
+| student_id | student_name | email           | city    |
++------------+--------------+-----------------+---------+
+| 1          | Varna        | varna@gmail.com | Chennai |
+| 3          | Karthik      | karthik@gmail.com | Erode |
+| 5          | John         | john@gmail.com  | Chennai |
+| 7          | Vijay        | vijay@gmail.com | Erode   |
++------------+--------------+-----------------+---------+
+
+Total Rows: 4
+
+
+3. BETWEEN - COURSES WITH FEES BETWEEN 3000 AND 6000
+------------------------------------------------------------
+
+Query:
+SELECT * FROM Course
+WHERE fee BETWEEN 3000 AND 6000;
+
+OUTPUT:
+
++-----------+-----------------+---------+
+| course_id | course_name     | fee     |
++-----------+-----------------+---------+
+| 101       | Java            | 5000.00 |
+| 102       | Python          | 4500.00 |
+| 103       | SQL             | 3000.00 |
+| 104       | Web Development | 6000.00 |
++-----------+-----------------+---------+
+
+Total Rows: 4
+
+
+4. LIKE - STUDENTS WHOSE NAMES START WITH V
+------------------------------------------------------------
+
+Query:
+SELECT * FROM Student
+WHERE student_name LIKE 'V%';
+
+OUTPUT:
+
++------------+--------------+-----------------+---------+
+| student_id | student_name | email           | city    |
++------------+--------------+-----------------+---------+
+| 1          | Varna        | varna@gmail.com | Chennai |
+| 7          | Vijay        | vijay@gmail.com | Erode   |
++------------+--------------+-----------------+---------+
+
+Total Rows: 2
+
+
+5. INNER JOIN - DISPLAY ENROLLED STUDENTS AND COURSES
+------------------------------------------------------------
+
+Query:
+SELECT s.student_name, c.course_name
+FROM Student s
+INNER JOIN Enrollment e
+ON s.student_id = e.student_id
+INNER JOIN Course c
+ON e.course_id = c.course_id;
+
+OUTPUT:
+
++--------------+-----------------+
+| student_name | course_name     |
++--------------+-----------------+
+| Varna        | Java            |
+| Priya        | Python          |
+| Karthik      | SQL             |
+| Meena        | Web Development |
+| John         | Java            |
+| Sneha        | Data Science    |
+| Vijay        | SQL             |
+| Anitha       | Python          |
+| Suresh       | Web Development |
+| Varna        | SQL             |
+| Priya        | Java            |
+| Karthik      | Data Science    |
++--------------+-----------------+
+
+Total Rows: 12
+
+
+6. LEFT JOIN - DISPLAY ALL STUDENTS AND THEIR COURSES
+------------------------------------------------------------
+
+Query:
+SELECT s.student_name, c.course_name
+FROM Student s
+LEFT JOIN Enrollment e
+ON s.student_id = e.student_id
+LEFT JOIN Course c
+ON e.course_id = c.course_id;
+
+OUTPUT:
+
++--------------+-----------------+
+| student_name | course_name     |
++--------------+-----------------+
+| Varna        | Java            |
+| Varna        | SQL             |
+| Priya        | Python          |
+| Priya        | Java            |
+| Karthik      | SQL             |
+| Karthik      | Data Science    |
+| Meena        | Web Development |
+| John         | Java            |
+| Sneha        | Data Science    |
+| Vijay        | SQL             |
+| Anitha       | Python          |
+| Suresh       | Web Development |
+| Raj          | NULL            |
++--------------+-----------------+
+
+Total Rows: 13
+
+
+7. GROUP BY, HAVING, COUNT AND AVG - COURSE-WISE REPORT
+------------------------------------------------------------
+
+Query:
+SELECT
+    c.course_name,
+    COUNT(e.student_id) AS total_students,
+    AVG(e.marks) AS average_marks
+FROM Course c
+LEFT JOIN Enrollment e
+ON c.course_id = e.course_id
+GROUP BY c.course_id, c.course_name
+HAVING COUNT(e.student_id) >= 1;
+
+OUTPUT:
+
++-----------------+---------------+---------------+
+| course_name     | total_students| average_marks |
++-----------------+---------------+---------------+
+| Java            | 3             | 88.0000       |
+| Python          | 2             | 89.5000       |
+| SQL             | 3             | 81.3333       |
+| Web Development | 2             | 85.0000       |
+| Data Science    | 2             | 87.5000       |
++-----------------+---------------+---------------+
+
+Total Rows: 5
+
+
+8. COMMIT - CHECK COMMITTED RECORD
+------------------------------------------------------------
+
+Query:
+SELECT * FROM TestStudent;
+
+OUTPUT:
+
++------------+--------------+
+| student_id | student_name |
++------------+--------------+
+| 1          | John         |
++------------+--------------+
+
+Total Rows: 1
+
+9. ROLLBACK - CHECK ROLLBACK RESULT
+------------------------------------------------------------
+
+Query:
+SELECT * FROM TestStudent;
+
+OUTPUT:
+
++------------+--------------+
+| student_id | student_name |
++------------+--------------+
+| 1          | John         |
++------------+--------------+
+
+Total Rows: 1
