@@ -1,0 +1,423 @@
+INSERT STUDENT RECORDS
+------------------------------------------------------------
+
+Query:
+SELECT * FROM Student;
+
+OUTPUT:
+
++------------+--------------+------------+------------------+---------------+
+| student_id | student_name | department | email            | admission_date|
++------------+--------------+------------+------------------+---------------+
+| 101        | Arun         | CSE        | arun@gmail.com   | 2024-06-10    |
+| 102        | Priya        | IT         | priya@gmail.com  | 2024-06-12    |
+| 103        | Karthik      | ECE        | karthik@gmail.com| 2024-06-15    |
+| 104        | Divya        | CSE        | divya@gmail.com  | 2024-06-18    |
+| 105        | Rahul        | IT         | rahul@gmail.com  | 2024-06-20    |
+| 106        | Sneha        | EEE        | sneha@gmail.com  | 2024-06-22    |
+| 107        | Vijay        | CSE        | vijay@gmail.com  | 2024-06-25    |
+| 108        | Meena        | ECE        | meena@gmail.com  | 2024-06-28    |
+| 109        | Ajay         | IT         | ajay@gmail.com   | 2024-07-01    |
+| 110        | Nisha        | EEE        | nisha@gmail.com  | 2024-07-05    |
++------------+--------------+------------+------------------+---------------+
+
+Total Rows: 10
+
+INSERT COURSE RECORDS
+------------------------------------------------------------
+
+Query:
+SELECT * FROM Course;
+
+OUTPUT:
+
++-----------+----------------------+-------------+------------+
+| course_id | course_name          | category    | course_fee |
++-----------+----------------------+-------------+------------+
+| 201       | Java Programming     | Programming | 15000.00   |
+| 202       | Python Programming   | Programming | 12000.00   |
+| 203       | Database Management  | Database    | 8000.00    |
+| 204       | Web Development      | Development | 18000.00   |
+| 205       | Data Analytics       | Analytics   | 22000.00   |
++-----------+----------------------+-------------+------------+
+
+Total Rows: 5
+
+INSERT ENROLLMENT RECORDS
+------------------------------------------------------------
+
+Query:
+SELECT * FROM Enrollment;
+
+OUTPUT:
+
++---------------+------------+-----------+-----------------+-----------+
+| enrollment_id | student_id | course_id | enrollment_date | status    |
++---------------+------------+-----------+-----------------+-----------+
+| 301           | 101        | 201       | 2025-01-10      | Completed |
+| 302           | 101        | 202       | 2025-01-12      | Active    |
+| 303           | 102        | 201       | 2025-01-15      | Completed |
+| 304           | 102        | 203       | 2025-01-18      | Active    |
+| 305           | 103        | 201       | 2025-02-01      | Completed |
+| 306           | 103        | 204       | 2025-02-05      | Active    |
+| 307           | 104        | 201       | 2025-02-10      | Completed |
+| 308           | 104        | 205       | 2025-02-12      | Active    |
+| 309           | 105        | 201       | 2025-02-15      | Completed |
+| 310           | 105        | 202       | 2025-02-18      | Active    |
+| 311           | 106        | 202       | 2025-03-01      | Completed |
+| 312           | 107        | 202       | 2025-03-05      | Active    |
+| 313           | 108        | 202       | 2025-03-10      | Completed |
+| 314           | 108        | 203       | 2025-03-12      | Active    |
+| 315           | 108        | 204       | 2025-03-15      | Active    |
++---------------+------------+-----------+-----------------+-----------+
+
+Total Rows: 15
+
+INSERT PAYMENT RECORDS
+------------------------------------------------------------
+
+Query:
+SELECT * FROM Payment;
+
+OUTPUT:
+
++------------+---------------+----------+--------------+----------------+
+| payment_id | enrollment_id | amount   | payment_date | payment_status |
++------------+---------------+----------+--------------+----------------+
+| 401        | 301           | 15000.00 | 2025-01-10   | Successful     |
+| 402        | 302           | 12000.00 | 2025-01-12   | Pending        |
+| 403        | 303           | 15000.00 | 2025-01-15   | Successful     |
+| 404        | 304           | 8000.00  | 2025-01-18   | Successful     |
+| 405        | 305           | 15000.00 | 2025-02-01   | Successful     |
+| 406        | 306           | 18000.00 | 2025-02-05   | Failed         |
+| 407        | 307           | 15000.00 | 2025-02-10   | Successful     |
+| 408        | 308           | 22000.00 | 2025-02-12   | Pending        |
+| 409        | 309           | 15000.00 | 2025-02-15   | Successful     |
+| 410        | 310           | 12000.00 | 2025-02-18   | Successful     |
+| 411        | 311           | 12000.00 | 2025-03-01   | Successful     |
+| 412        | 312           | 12000.00 | 2025-03-05   | Pending        |
+| 413        | 313           | 12000.00 | 2025-03-10   | Successful     |
+| 414        | 314           | 8000.00  | 2025-03-12   | Failed         |
+| 415        | 315           | 18000.00 | 2025-03-15   | Successful     |
++------------+---------------+----------+--------------+----------------+
+
+Total Rows: 15
+
+STUDENTS FROM A PARTICULAR DEPARTMENT (WHERE)
+------------------------------------------------------------
+
+Query:
+SELECT * FROM Student
+WHERE department = 'CSE';
+
+OUTPUT:
+
++------------+--------------+------------+-----------------+---------------+
+| student_id | student_name | department | email           | admission_date|
++------------+--------------+------------+-----------------+---------------+
+| 101        | Arun         | CSE        | arun@gmail.com  | 2024-06-10    |
+| 104        | Divya        | CSE        | divya@gmail.com | 2024-06-18    |
+| 107        | Vijay        | CSE        | vijay@gmail.com | 2024-06-25    |
++------------+--------------+------------+-----------------+---------------+
+
+Total Rows: 3
+
+COURSES WITH FEES BETWEEN ₹5,000 AND ₹20,000 (BETWEEN)
+------------------------------------------------------------
+
+Query:
+SELECT * FROM Course
+WHERE course_fee BETWEEN 5000 AND 20000;
+
+OUTPUT:
+
++-----------+----------------------+-------------+------------+
+| course_id | course_name          | category    | course_fee |
++-----------+----------------------+-------------+------------+
+| 201       | Java Programming     | Programming | 15000.00   |
+| 202       | Python Programming   | Programming | 12000.00   |
+| 203       | Database Management  | Database    | 8000.00    |
+| 204       | Web Development      | Development | 18000.00   |
++-----------+----------------------+-------------+------------+
+
+Total Rows: 4
+
+STUDENTS ENROLLED IN MULTIPLE COURSES (INNER JOIN)
+------------------------------------------------------------
+
+Query:
+SELECT s.student_id, s.student_name,
+       COUNT(DISTINCT e.course_id) AS total_courses
+FROM Student s
+INNER JOIN Enrollment e
+ON s.student_id = e.student_id
+GROUP BY s.student_id, s.student_name
+HAVING COUNT(DISTINCT e.course_id) > 1;
+
+OUTPUT:
+
++------------+--------------+--------------+
+| student_id | student_name | total_courses|
++------------+--------------+--------------+
+| 101        | Arun         | 2            |
+| 102        | Priya        | 2            |
+| 103        | Karthik      | 2            |
+| 104        | Divya        | 2            |
+| 105        | Rahul        | 2            |
+| 108        | Meena        | 3            |
++------------+--------------+--------------+
+
+Total Rows: 6
+
+ALL STUDENTS INCLUDING STUDENTS WITHOUT ENROLLMENTS (LEFT JOIN)
+------------------------------------------------------------
+
+Query:
+SELECT s.student_id, s.student_name,
+       e.enrollment_id, e.course_id
+FROM Student s
+LEFT JOIN Enrollment e
+ON s.student_id = e.student_id;
+
+OUTPUT:
+
++------------+--------------+---------------+-----------+
+| student_id | student_name | enrollment_id | course_id |
++------------+--------------+---------------+-----------+
+| 101        | Arun         | 301           | 201       |
+| 101        | Arun         | 302           | 202       |
+| 102        | Priya        | 303           | 201       |
+| 102        | Priya        | 304           | 203       |
+| 103        | Karthik      | 305           | 201       |
+| 103        | Karthik      | 306           | 204       |
+| 104        | Divya        | 307           | 201       |
+| 104        | Divya        | 308           | 205       |
+| 105        | Rahul        | 309           | 201       |
+| 105        | Rahul        | 310           | 202       |
+| 106        | Sneha        | 311           | 202       |
+| 107        | Vijay        | 312           | 202       |
+| 108        | Meena        | 313           | 202       |
+| 108        | Meena        | 314           | 203       |
+| 108        | Meena        | 315           | 204       |
+| 109        | Ajay         | NULL          | NULL      |
+| 110        | Nisha        | NULL          | NULL      |
++------------+--------------+---------------+-----------+
+
+Total Rows: 17
+
+COURSE-WISE ENROLLMENT REPORT (GROUP BY AND COUNT)
+------------------------------------------------------------
+
+Query:
+SELECT c.course_name,
+       COUNT(e.enrollment_id) AS total_enrollments
+FROM Course c
+LEFT JOIN Enrollment e
+ON c.course_id = e.course_id
+GROUP BY c.course_id, c.course_name;
+
+OUTPUT:
+
++----------------------+-------------------+
+| course_name          | total_enrollments |
++----------------------+-------------------+
+| Java Programming     | 5                 |
+| Python Programming   | 5                 |
+| Database Management  | 2                 |
+| Web Development      | 2                 |
+| Data Analytics       | 1                 |
++----------------------+-------------------+
+
+Total Rows: 5
+
+COURSES HAVING MORE THAN THREE ENROLLMENTS (HAVING)
+------------------------------------------------------------
+
+Query:
+SELECT c.course_name,
+       COUNT(e.enrollment_id) AS total_enrollments
+FROM Course c
+INNER JOIN Enrollment e
+ON c.course_id = e.course_id
+GROUP BY c.course_id, c.course_name
+HAVING COUNT(e.enrollment_id) > 3;
+
+OUTPUT:
+
++--------------------+-------------------+
+| course_name        | total_enrollments |
++--------------------+-------------------+
+| Java Programming   | 5                 |
+| Python Programming | 5                 |
++--------------------+-------------------+
+
+Total Rows: 2
+
+TOTAL REVENUE FROM SUCCESSFUL PAYMENTS (SUM)
+------------------------------------------------------------
+
+Query:
+SELECT SUM(amount) AS total_revenue
+FROM Payment
+WHERE payment_status = 'Successful';
+
+OUTPUT:
+
++---------------+
+| total_revenue |
++---------------+
+| 137000.00     |
++---------------+
+
+Total Rows: 1
+
+CREATE AND DISPLAY VIEW
+------------------------------------------------------------
+
+Query:
+CREATE VIEW Student_Course_Payment_View AS
+SELECT s.student_name, c.course_name,
+       e.enrollment_date, p.payment_status
+FROM Student s
+INNER JOIN Enrollment e
+ON s.student_id = e.student_id
+INNER JOIN Course c
+ON e.course_id = c.course_id
+LEFT JOIN Payment p
+ON e.enrollment_id = p.enrollment_id;
+
+OUTPUT:
+
+Query OK, 0 rows affected
+
+Query:
+SELECT * FROM Student_Course_Payment_View;
+
+OUTPUT:
+
++--------------+----------------------+-----------------+----------------+
+| student_name | course_name          | enrollment_date | payment_status |
++--------------+----------------------+-----------------+----------------+
+| Arun         | Java Programming     | 2025-01-10      | Successful     |
+| Arun         | Python Programming   | 2025-01-12      | Pending        |
+| Priya        | Java Programming     | 2025-01-15      | Successful     |
+| Priya        | Database Management  | 2025-01-18      | Successful     |
+| Karthik      | Java Programming     | 2025-02-01      | Successful     |
+| Karthik      | Web Development      | 2025-02-05      | Failed         |
+| Divya        | Java Programming     | 2025-02-10      | Successful     |
+| Divya        | Data Analytics       | 2025-02-12      | Pending        |
+| Rahul        | Java Programming     | 2025-02-15      | Successful     |
+| Rahul        | Python Programming   | 2025-02-18      | Successful     |
+| Sneha        | Python Programming   | 2025-03-01      | Successful     |
+| Vijay        | Python Programming   | 2025-03-05      | Pending        |
+| Meena        | Python Programming   | 2025-03-10      | Successful     |
+| Meena        | Database Management  | 2025-03-12      | Failed         |
+| Meena        | Web Development      | 2025-03-15      | Successful     |
++--------------+----------------------+-----------------+----------------+
+
+Total Rows: 15
+
+CREATE INDEX
+------------------------------------------------------------
+
+Query:
+CREATE INDEX idx_student_enrollment
+ON Enrollment(student_id);
+
+OUTPUT:
+
+Query OK, 0 rows affected
+
+TRANSACTION USING COMMIT
+------------------------------------------------------------
+
+Transaction:
+START TRANSACTION;
+
+UPDATE Course
+SET category = 'Programming and Development'
+WHERE course_id = 201;
+
+COMMIT;
+
+OUTPUT:
+
+Query OK, 0 rows affected
+Query OK, 1 row affected
+Query OK, 0 rows affected
+
+Query:
+SELECT * FROM Course
+WHERE course_id = 201;
+
+OUTPUT:
+
++-----------+------------------+-------------------------------+------------+
+| course_id | course_name      | category                      | course_fee |
++-----------+------------------+-------------------------------+------------+
+| 201       | Java Programming | Programming and Development   | 15000.00   |
++-----------+------------------+-------------------------------+------------+
+
+Total Rows: 1
+
+TRANSACTION USING ROLLBACK
+------------------------------------------------------------
+
+Transaction:
+START TRANSACTION;
+
+UPDATE Course
+SET category = 'Temporary Category'
+WHERE course_id = 202;
+
+ROLLBACK;
+
+OUTPUT:
+
+Query OK, 0 rows affected
+Query OK, 1 row affected
+Query OK, 0 rows affected
+
+Query:
+SELECT * FROM Course
+WHERE course_id = 202;
+
+OUTPUT:
+
++-----------+----------------------+-------------+------------+
+| course_id | course_name          | category    | course_fee |
++-----------+----------------------+-------------+------------+
+| 202       | Python Programming   | Programming | 12000.00   |
++-----------+----------------------+-------------+------------+
+
+Total Rows: 1
+
+STUDENTS WHO ENROLLED BUT HAVE NOT COMPLETED PAYMENT
+------------------------------------------------------------
+
+Query:
+SELECT s.student_id, s.student_name,
+       c.course_name, p.payment_status
+FROM Student s
+INNER JOIN Enrollment e
+ON s.student_id = e.student_id
+INNER JOIN Course c
+ON e.course_id = c.course_id
+LEFT JOIN Payment p
+ON e.enrollment_id = p.enrollment_id
+WHERE p.payment_status IS NULL
+   OR p.payment_status <> 'Successful';
+
+OUTPUT:
+
++------------+--------------+----------------------+----------------+
+| student_id | student_name | course_name          | payment_status |
++------------+--------------+----------------------+----------------+
+| 101        | Arun         | Python Programming   | Pending        |
+| 103        | Karthik      | Web Development      | Failed         |
+| 104        | Divya        | Data Analytics       | Pending        |
+| 107        | Vijay        | Python Programming   | Pending        |
+| 108        | Meena        | Database Management  | Failed         |
++------------+--------------+----------------------+----------------+
+
+Total Rows: 5
