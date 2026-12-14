@@ -1,0 +1,26 @@
+026-12-14T09:50:02.294+05:30  INFO 13632 --- [notificationlab] [           main] c.e.n.NotificationLabApplication         : Starting NotificationLabApplication using Java 21.0.12.1 with PID 13632 (C:\Users\VARNA\hcl-training\daily-task\day-25\notificationlab\target\classes started by VARNA in C:\Users\VARNA\hcl-training\daily-task\day-25)
+2026-12-14T09:50:02.298+05:30  INFO 13632 --- [notificationlab] [           main] c.e.n.NotificationLabApplication         : No active profile set, falling back to 1 default profile: "default"
+NotificationService bean initialized
+Singleton Bean Created
+2026-12-14T09:50:02.989+05:30  INFO 13632 --- [notificationlab] [           main] c.e.n.NotificationLabApplication         : Started NotificationLabApplication in 1.308 seconds (process running for 1.866)
+
+--- Notification Test ---
+SMS Notification: Your OTP is 123456
+
+--- Primary Annotation Test ---
+Email Notification: Welcome User
+
+--- Singleton Scope Test ---
+Singleton 1: 1475759966
+Singleton 2: 1475759966
+Same Object: true
+
+--- Prototype Scope Test ---
+Prototype Bean Created
+Prototype Bean Created
+Prototype 1: 1769252629
+Prototype 2: 99132505
+Same Object: false
+NotificationService bean destroyed
+
+Process finished with exit code 0
