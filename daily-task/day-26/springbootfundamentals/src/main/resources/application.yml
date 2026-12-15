@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: springbootfundamentals
+
+  profiles:
+    default: dev
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: Spring Boot Fundamentals
+    description: Spring Boot Learning Project
+    version: 1.0

@@ -1,0 +1,7 @@
+server:
+  port: 8081
+
+app:
+  name: SpringBootFundamentals-PROD
+  welcome-message: Welcome to Production Environment
+  max-users: 500
