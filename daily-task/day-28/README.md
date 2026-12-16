@@ -1,7 +1,7 @@
 # Day 28 – RESTful API Development (Part 1)
 
 ## Objective
-To understand and implement RESTful APIs using Spring Boot, including controllers, request and response DTOs, path variables, query parameters, and HTTP status codes.
+To understand and implement RESTful APIs using Spring Boot, including controllers, request and response DTOs, path variables, query parameters, and HTTP status codes
 
 ## Task: Books REST API
 
