@@ -10,4 +10,4 @@ public record BookResponse(
         String author,
         double price
 ) {
-}
+} 

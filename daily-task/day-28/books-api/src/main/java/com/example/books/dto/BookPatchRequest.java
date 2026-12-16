@@ -5,4 +5,4 @@ public record BookPatchRequest(
         String author,
         Double price
 ) {
-}
+} 
