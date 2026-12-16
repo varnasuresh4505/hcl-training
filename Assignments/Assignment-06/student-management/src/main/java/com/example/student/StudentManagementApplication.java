@@ -1,13 +1,14 @@
-
-package com.example.books;
+package com.example.student;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class BooksApiApplication {
+public class StudentManagementApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(BooksApiApplication.class, args);
+
+		SpringApplication.run(StudentManagementApplication.class, args);
+
 	}
 }
