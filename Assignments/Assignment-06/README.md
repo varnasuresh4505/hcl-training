@@ -1,7 +1,7 @@
 # Assignment 6 – Student Management REST API
 
 ## Project Description
-This project is a Student Management REST API developed using Spring Boot. It allows users to perform CRUD operations on student records.
+This project is a Student Management REST API developed using Spring Boot. It allows users to perform CRUD operations on student records
 
 ## Project Structure
 - **Controller:** Handles incoming HTTP requests.
