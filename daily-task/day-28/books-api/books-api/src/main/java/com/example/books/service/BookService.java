@@ -1,38 +1,37 @@
 
 package com.example.books.service;
 
+import com.example.books.dto.BookPatchRequest;
 import com.example.books.model.Book;
+import com.example.books.repository.BookRepository;
+
 import org.springframework.stereotype.Service;
 
-import com.example.books.dto.BookPatchRequest;
-
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class BookService {
 
-    private final List<Book> books = new ArrayList<>();
-    private Long nextId = 1L;
+    private final BookRepository bookRepository;
+
+    public BookService(BookRepository bookRepository) {
+        this.bookRepository = bookRepository;
+    }
 
     public Book addBook(Book book) {
-        book.setId(nextId++);
-        books.add(book);
-        return book;
+        return bookRepository.save(book);
     }
 
     public List<Book> getAllBooks() {
-        return books;
+        return bookRepository.findAll();
     }
 
     public Book getBookById(Long id) {
-        return books.stream()
-                .filter(book -> book.getId().equals(id))
-                .findFirst()
-                .orElse(null);
+        return bookRepository.findById(id).orElse(null);
     }
 
     public Book updateBook(Long id, Book updatedBook) {
+
         Book existingBook = getBookById(id);
 
         if (existingBook == null) {
@@ -44,7 +43,7 @@ public class BookService {
         existingBook.setPrice(updatedBook.getPrice());
         existingBook.setIsbn(updatedBook.getIsbn());
 
-        return existingBook;
+        return bookRepository.save(existingBook);
     }
 
     public Book patchBook(Long id, BookPatchRequest request) {
@@ -71,18 +70,32 @@ public class BookService {
             existingBook.setIsbn(request.isbn());
         }
 
-        return existingBook;
+        return bookRepository.save(existingBook);
     }
 
     public boolean deleteBook(Long id) {
-        return books.removeIf(book -> book.getId().equals(id));
+
+        if (!bookRepository.existsById(id)) {
+            return false;
+        }
+
+        bookRepository.deleteById(id);
+        return true;
     }
 
     public List<Book> searchBooks(String title) {
-        return books.stream()
-                .filter(book -> book.getTitle()
-                        .toLowerCase()
-                        .contains(title.toLowerCase()))
-                .toList();
+        return bookRepository.findByTitleContainingIgnoreCase(title);
+    }
+
+    public List<Book> searchBooksByAuthor(String author) {
+        return bookRepository.findByAuthorContainingIgnoreCase(author);
+    }
+
+    public List<Book> findBooksAbovePrice(double price) {
+        return bookRepository.findBooksAbovePrice(price);
+    }
+
+    public List<Book> findBooksByAuthorNative(String author) {
+        return bookRepository.findBooksByAuthorNative(author);
     }
 }

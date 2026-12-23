@@ -1,12 +1,26 @@
 
 package com.example.books.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "books")
 public class Book {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false, length = 100)
     private String title;
+
+    @Column(nullable = false, length = 100)
     private String author;
+
+    @Column(nullable = false)
     private double price;
+
+    @Column(length = 20)
     private String isbn;
 
     public Book() {
