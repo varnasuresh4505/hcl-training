@@ -1,0 +1,10 @@
+2026-12-29 09:38:31.589 INFO  [main] [correlationId=N/A] c.e.student.service.StudentService - Student creation requested
+2026-12-29 09:38:31.611 INFO  [main] [correlationId=N/A] c.e.student.service.StudentService - Student creation requested
+2026-12-29 09:38:31.612 INFO  [main] [correlationId=N/A] c.e.student.service.StudentService - Student created successfully with id=1
+2026-12-29 09:38:31.621 DEBUG [main] [correlationId=N/A] c.e.student.service.StudentService - Retrieving all students
+2026-12-29 09:38:31.622 INFO  [main] [correlationId=N/A] c.e.student.service.StudentService - Retrieved 2 student record(s)
+2026-12-29 09:38:31.628 DEBUG [main] [correlationId=N/A] c.e.student.service.StudentService - Looking up student with id=1
+2026-12-29 09:38:31.629 WARN  [main] [correlationId=N/A] c.e.student.service.StudentService - Student lookup success: student found with id=1
+2026-12-29 09:38:31.634 DEBUG [main] [correlationId=N/A] c.e.student.service.StudentService - Looking up student with id=1
+2026-12-29 09:38:31.641 DEBUG [main] [correlationId=N/A] c.e.student.service.StudentService - Looking up student with id=1
+2026-12-29 09:38:31.641 DEBUG [main] [correlationId=N/A] c.e.student.service.StudentService - Grade calculation completed for student id=1

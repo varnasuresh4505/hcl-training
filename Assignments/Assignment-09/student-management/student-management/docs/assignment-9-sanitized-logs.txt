@@ -1,0 +1,14 @@
+Assignment 9 - Sanitized sample log extract
+
+2026-12-29 09:00:00.100 INFO  [main] [correlationId=N/A] c.e.s.StudentManagementApplication - Student Management application is ready
+2026-12-29 09:01:12.210 INFO  [http-nio-8080-exec-1] [correlationId=req-1001] c.e.s.controller.StudentController - Received request to retrieve student id=12
+2026-12-29 09:01:12.215 DEBUG [http-nio-8080-exec-1] [correlationId=req-1001] c.e.s.service.StudentService - Looking up student with id=12
+2026-12-29 09:01:12.230 WARN  [http-nio-8080-exec-2] [correlationId=req-1002] c.e.s.service.GradeCalculator - Grade validation failed: marks must be between 0 and 100
+2026-12-29 09:01:12.231 WARN  [http-nio-8080-exec-2] [correlationId=req-1002] c.e.s.controller.GlobalExceptionHandler - Request validation failed: Marks must be between 0 and 100
+2026-12-29 09:01:13.015 WARN  [http-nio-8080-exec-3] [correlationId=req-1003] c.e.s.service.StudentService - Student lookup failed: no student found with id=999
+2026-12-29 09:01:13.016 WARN  [http-nio-8080-exec-3] [correlationId=req-1003] c.e.s.controller.GlobalExceptionHandler - Student lookup failed: Student not found with ID: 999
+2026-12-29 09:01:14.500 ERROR [http-nio-8080-exec-4] [correlationId=req-1004] c.e.s.controller.GlobalExceptionHandler - Unexpected service failure (exceptionType=DataAccessResourceFailureException)
+
+Note: This is an illustrative sanitized extract showing the expected format and event types.
+It is not claimed to be captured from a live run. No passwords, tokens, email addresses,
+student names, or other unnecessary personal information are included.
