@@ -1,0 +1,121 @@
+===============================================
+Student Management System
+===============================================
+
+1. CORE CLASS DIAGRAM
+---------------------
+
+                         +--------------------------+
+                         |       StudentService     |
+                         +--------------------------+
+                         | - studentValidator       |
+                         | - studentRepository      |
+                         | - studentEmailSender     |
+                         | - gradeStrategy          |
+                         +--------------------------+
+                         | + createStudent()        |
+                         | + getAllStudents()       |
+                         | + getStudentById()       |
+                         | + calculateGrade()       |
+                         +------------+-------------+
+                                      |
+             +------------------------+-------------------------+
+             |                        |                         |
+             | uses                   | uses                    | uses
+             v                        v                         v
++-----------------------+  +-------------------------+  +----------------------+
+|    StudentValidator   |  |    StudentRepository    |  |  StudentEmailSender  |
++-----------------------+  +-------------------------+  +----------------------+
+| + validateStudent()   |  | + save()                |  | + sendWelcomeEmail() |
+|                       |  | + findAll()             |  |                      |
+|                       |  | + findById()            |  |                      |
++-----------------------+  +------------+------------+  +----------------------+
+                                       |
+                                       | extends
+                                       v
+                         +---------------------------+
+                         | JpaRepository<Student,Long>|
+                         +---------------------------+
+
+
+                         +--------------------------+
+                         |         Student          |
+                         +--------------------------+
+                         | - id: Long               |
+                         | - name: String           |
+                         | - email: String          |
+                         | - marks: ...             |
+                         +--------------------------+
+
+
+2. STRATEGY DESIGN PATTERN
+--------------------------
+
+                    +-------------------------+
+                    |      GradeStrategy      |
+                    |        <<interface>>    |
+                    +-------------------------+
+                    | + calculateGrade(...)   |
+                    +------------+------------+
+                                 ^
+                                 |
+                 +---------------+----------------+
+                 |                                |
+                 | implements                     | implements
+                 |                                |
++--------------------------------+  +--------------------------------+
+|   PercentageGradeStrategy      |  |       GradePointStrategy       |
++--------------------------------+  +--------------------------------+
+| + calculateGrade(...)          |  | + calculateGrade(...)          |
++--------------------------------+  +--------------------------------+
+
+                  StudentService
+                        |
+                        | depends on the abstraction
+                        v
+                   GradeStrategy
+
+The StudentService receives a GradeStrategy implementation through
+constructor dependency injection. The selected implementation can be
+changed without making the service depend directly on a concrete class.
+
+
+3. SOLID PRINCIPLES DEMONSTRATED
+--------------------------------
+
+S - Single Responsibility Principle
+    StudentValidator validates student data.
+    StudentRepository handles persistence.
+    StudentEmailSender handles email-related work.
+    StudentService coordinates the student business operation.
+
+O - Open/Closed Principle
+    New grading algorithms can be added by implementing GradeStrategy,
+    without changing the existing strategy implementations.
+
+L - Liskov Substitution Principle
+    PercentageGradeStrategy and GradePointStrategy can be used through
+    the GradeStrategy abstraction, provided each implementation follows
+    the interface's expected contract.
+
+I - Interface Segregation Principle
+    This principle is not explicitly represented in the core diagram
+    unless the project contains separate, focused interfaces.
+    Do not claim ISP as implemented unless those interfaces exist.
+
+D - Dependency Inversion Principle
+    StudentService depends on the GradeStrategy abstraction rather than
+    directly depending on PercentageGradeStrategy or GradePointStrategy.
+
+
+4. RELATIONSHIP SUMMARY
+-----------------------
+
+StudentService --> StudentValidator       : uses
+StudentService --> StudentRepository      : uses
+StudentService --> StudentEmailSender     : uses
+StudentService --> GradeStrategy          : depends on abstraction
+StudentRepository ..|> JpaRepository      : extends
+PercentageGradeStrategy ..|> GradeStrategy: implements
+GradePointStrategy ..|> GradeStrategy     : implements
+StudentRepository --> Student            : persists
